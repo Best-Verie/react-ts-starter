@@ -1,4 +1,4 @@
-a# react-ts-starter
+# react-ts-starter
 
 Reference frontend starter: React 19, TypeScript (strict), Vite. Demo domain: support tickets.
 
@@ -75,4 +75,6 @@ See [docs/adr](docs/adr).
 
 ## Known limitations
 
-- No routing, data fetching, auth or tests yet. These are added step by step.
+- Tickets come from an in-memory fake API (`src/features/tickets/api/fake-tickets-api.ts`) with
+  600 ms latency and a 20% failure rate. Created tickets are lost on page refresh.
+- No auth or automated tests yet. These are added step by step.
