@@ -2,11 +2,21 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { useCreateTicket } from '@/features/tickets/api/mutations'
-import { createTicketSchema, isCreateTicketField } from '@/features/tickets/schemas'
+import {
+  createTicketSchema,
+  isCreateTicketField,
+  type CreateTicketInput,
+} from '@/features/tickets/schemas'
 import { PRIORITY_LABELS } from '@/features/tickets/status'
 import { TICKET_PRIORITIES } from '@/features/tickets/types'
 import { isApiError } from '@/shared/lib/api-error'
 import { FormField } from '@/shared/ui/FormField'
+
+const DEFAULT_VALUES: CreateTicketInput = {
+  title: '',
+  description: '',
+  priority: 'medium',
+}
 
 export function NewTicketPage() {
   const navigate = useNavigate()
@@ -19,7 +29,7 @@ export function NewTicketPage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(createTicketSchema),
-    defaultValues: { title: '', description: '', priority: 'medium' },
+    defaultValues: DEFAULT_VALUES,
   })
 
   const onSubmit = handleSubmit(async (values) => {

@@ -27,7 +27,7 @@ export async function fetchTickets(
   maybeFail()
 
   const q = filters.q?.toLowerCase() ?? ''
-  return MOCK_TICKETS.filter(
+  return tickets.filter(
     (ticket) =>
       ticket.title.toLowerCase().includes(q) &&
       (filters.status === undefined || ticket.status === filters.status),
@@ -38,7 +38,7 @@ export async function fetchTicket(id: string, signal?: AbortSignal): Promise<Tic
   await sleep(LATENCY_MS, signal)
   maybeFail()
 
-  return MOCK_TICKETS.find((ticket) => ticket.id === id) ?? null
+  return tickets.find((ticket) => ticket.id === id) ?? null
 }
 
 export async function createTicket(
