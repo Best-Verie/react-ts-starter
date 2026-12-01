@@ -26,7 +26,3 @@ export const MOCK_TICKETS: Ticket[] = [
     createdAt: '2026-11-22T14:05:00Z',
   },
 ]
-
-export function findTicket(id: string): Ticket | undefined {
-  return MOCK_TICKETS.find((ticket) => ticket.id === id)
-}
