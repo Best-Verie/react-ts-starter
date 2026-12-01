@@ -14,6 +14,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/tickets" replace /> },
       { path: 'tickets', element: <TicketListPage /> },
+      { path: 'tickets/new', element: <NewTicketPage /> },
       {
         path: 'tickets/:ticketId',
         lazy: async () => {
@@ -24,5 +25,4 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-  { path: 'tickets/new', element: <NewTicketPage /> },
 ])
